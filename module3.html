@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Module 3 — Compute, Containers, Storage & Databases</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<h1>📙 Module 3</h1>
+<p>Compute Services, Containers, Docker, Kubernetes, Storage, Databases, App Deployment</p>
+</header>
+<nav class="tabs">
+<a href="index.html">Home</a>
+<a href="module1.html">Module 1</a>
+<a href="module2.html">Module 2</a>
+<a href="module3.html" class="active">Module 3</a>
+</nav>
+<div class="wrap">
+
+<h3 class="section">⭐ 5-Mark Answers</h3>
+
+<div class="qbox">
+<div class="question"><span class="qnum">1</span>Define compute services and the role of VMs in cloud computing.</div>
+<div class="answer">
+<p><b>Compute services</b> are cloud offerings that provide processing power to run applications — ranging from Virtual Machines to containers to serverless functions.</p>
+<p><b>Role of VMs:</b> VMs provide isolated, full-OS computing environments on shared physical hardware, letting cloud providers rent out flexible, scalable compute capacity (e.g., Amazon EC2 instances) to run any kind of application or operating system.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">2</span>What are containers? Differentiate VMs and containers.</div>
+<div class="answer">
+<p><b>Containers</b> are lightweight, isolated packages that bundle an application with its code, libraries and dependencies, sharing the host OS kernel instead of needing a full guest OS.</p>
+<table>
+<tr><th>Basis</th><th>Virtual Machine</th><th>Container</th></tr>
+<tr><td>OS</td><td>Full guest OS per VM</td><td>Shares host OS kernel</td></tr>
+<tr><td>Size</td><td>GBs</td><td>MBs</td></tr>
+<tr><td>Startup time</td><td>Minutes</td><td>Seconds</td></tr>
+<tr><td>Isolation</td><td>Strong (hardware-level)</td><td>Lighter (process-level)</td></tr>
+</table>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">3</span>Explain the architecture and major components of Docker.</div>
+<div class="answer"><ul>
+<li><b>Docker Engine:</b> The core background service (daemon) that builds and runs containers.</li>
+<li><b>Docker Image:</b> A read-only template containing application code, libraries and dependencies.</li>
+<li><b>Docker Container:</b> A running instance of a Docker image.</li>
+<li><b>Dockerfile:</b> A script with instructions to build a Docker image.</li>
+<li><b>Docker Registry:</b> A repository (e.g., Docker Hub) to store and share images.</li>
+</ul></div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">4</span>What is Kubernetes? Explain its role in container orchestration.</div>
+<div class="answer">
+<p><b>Kubernetes (K8s)</b> is an open-source container orchestration platform that automates the deployment, scaling, networking and management of containerized applications across a cluster of machines.</p>
+<p><b>Role:</b> It automatically restarts failed containers, scales the number of containers up/down based on load, load-balances traffic between them, and schedules containers onto available nodes — removing the need for manual container management.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">5</span>Differentiate Object, Block and File Storage with examples.</div>
+<div class="answer">
+<table>
+<tr><th>Type</th><th>Access unit</th><th>Best for</th><th>Example</th></tr>
+<tr><td>Object Storage</td><td>Whole objects with metadata, accessed via API/HTTP</td><td>Unstructured data: images, videos, backups</td><td>Amazon S3</td></tr>
+<tr><td>Block Storage</td><td>Fixed-size blocks, like a raw disk</td><td>Databases, high-performance apps</td><td>Amazon EBS</td></tr>
+<tr><td>File Storage</td><td>Files in a folder hierarchy</td><td>Shared files, home directories</td><td>Amazon EFS, NAS</td></tr>
+</table>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">6</span>Explain the characteristics and applications of Object Storage.</div>
+<div class="answer">
+<p><b>Characteristics:</b> Stores data as discrete <b>objects</b> (data + metadata + unique ID) in a flat address space (no folder hierarchy); accessed via simple HTTP/REST APIs; virtually unlimited scalability; built-in redundancy and durability.</p>
+<p><b>Applications:</b> Storing images/videos, website static content, backups/archives, big-data analytics datasets, and content distributed via CDN.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">7</span>Compare relational and NoSQL databases.</div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>Relational (SQL)</th><th>NoSQL</th></tr>
+<tr><td>Data model</td><td>Tables with fixed schema, rows/columns</td><td>Flexible schema: key-value, document, column, graph</td></tr>
+<tr><td>Scalability</td><td>Vertical (scale-up)</td><td>Horizontal (scale-out) — easier for big data</td></tr>
+<tr><td>Consistency</td><td>Strong (ACID)</td><td>Often eventual consistency (BASE)</td></tr>
+<tr><td>Example</td><td>MySQL, PostgreSQL, Oracle</td><td>MongoDB, Cassandra, Redis</td></tr>
+</table>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">8</span>Explain major features of relational database services in cloud computing.</div>
+<div class="answer"><ul>
+<li><b>Managed infrastructure:</b> Provider handles patching, backups, and hardware.</li>
+<li><b>ACID compliance:</b> Ensures reliable, consistent transactions.</li>
+<li><b>Automated backups & scaling:</b> Automatic snapshots and easy vertical/read-replica scaling.</li>
+<li><b>High availability:</b> Multi-zone replication for failover.</li>
+<li><b>Example services:</b> Amazon RDS, Google Cloud SQL, Azure SQL Database.</li>
+</ul></div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">9</span>What are application deployment services? Explain their importance.</div>
+<div class="answer">
+<p><b>Application deployment services</b> are cloud tools/platforms that automate packaging, releasing and running applications (e.g., PaaS platforms, container orchestration, CI/CD pipelines).</p>
+<p><b>Importance:</b> They reduce manual errors, allow fast and repeatable releases, support rolling updates with zero downtime, and enable applications to scale automatically with demand — crucial for modern, frequently-updated cloud applications.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">10</span>Explain the advantages of using containers and Kubernetes for deployment.</div>
+<div class="answer"><ul>
+<li><b>Portability:</b> "Build once, run anywhere" — same container runs identically on laptop, test server or cloud.</li>
+<li><b>Fast startup & lightweight:</b> Containers start in seconds and use fewer resources than VMs.</li>
+<li><b>Auto-scaling & self-healing:</b> Kubernetes automatically restarts failed containers and scales based on load.</li>
+<li><b>Efficient resource utilization:</b> Many containers share one host OS, packing more workloads per server.</li>
+<li><b>Simplified updates:</b> Kubernetes supports rolling updates and rollbacks with minimal downtime.</li>
+</ul></div>
+</div>
+
+<h3 class="section">⭐⭐ 10-Mark Answers</h3>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">1</span>Explain compute services in cloud computing; discuss architecture, features and working of VMs.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Compute services</b> are the cloud resources that provide processing power — ranging from raw Virtual Machines (IaaS) to containers to fully managed serverless functions (FaaS).</p>
+<p><b>VM architecture:</b> guest OS + virtual hardware (vCPU, vRAM, vDisk, vNIC) running atop a hypervisor, which itself runs on physical hardware.</p>
+<p><b>Features:</b> Full OS isolation, choice of any OS/software stack, resizable (vertical scaling), snapshot/clone support, and billed per usage (per-second/hour).</p>
+<p><b>Working:</b> A user requests a VM instance via a console/API specifying OS image, CPU/RAM size and storage; the provider's hypervisor provisions and boots the VM on available physical hardware within seconds to minutes; the user then installs and runs their applications inside it, paying only while it runs.</p>
+<p><b>Conclusion:</b> VM-based compute services gave cloud computing its first major breakthrough — turning physical servers into instantly provisionable, billable, software-defined units.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">2</span>Explain container technology in detail; compare with VMs on architecture, resource utilization, performance, scalability.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<div class="diagram">
+VM-based:                          Container-based:
+ ------------------------          ------------------------
+| App A | App B | App C  |        | App A | App B | App C |
+| Guest OS | Guest OS |...|        |(Container runtime: Docker)|
+ ------------------------          ------------------------
+|      Hypervisor        |        |      Host OS Kernel     |
+ ------------------------          ------------------------
+|   Physical Hardware    |        |   Physical Hardware     |
+ ------------------------          ------------------------
+</div>
+<table>
+<tr><th>Basis</th><th>Virtual Machines</th><th>Containers</th></tr>
+<tr><td>Architecture</td><td>Each VM has its own guest OS on a hypervisor</td><td>Containers share the host OS kernel via a container engine (e.g., Docker)</td></tr>
+<tr><td>Resource utilization</td><td>Higher overhead (full OS per VM)</td><td>Very efficient — only app + dependencies packaged</td></tr>
+<tr><td>Performance</td><td>Slight overhead from hypervisor layer</td><td>Near-native performance, minimal overhead</td></tr>
+<tr><td>Scalability</td><td>Slower to boot (minutes), heavier to scale</td><td>Starts in seconds, scales very fast/easily</td></tr>
+<tr><td>Isolation</td><td>Strong (separate kernel/OS)</td><td>Process-level isolation (shared kernel = slightly weaker)</td></tr>
+</table>
+<p><b>Conclusion:</b> VMs are best when strong isolation or different OS types are required; containers are best for fast, scalable, resource-efficient deployment of microservices-based applications.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">3</span>Describe Docker architecture with a diagram; explain images, containers, Docker Engine, Dockerfile and Registry.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<div class="diagram">
+ ----------------------------------------------------
+|  Docker Client  (docker build / run / push)         |
+ ----------------------------------------------------
+            |  REST API
+ ----------------------------------------------------
+|  Docker Engine (Daemon) - builds & runs containers  |
+|  --------------   --------------                    |
+| | Images       | | Containers    |                  |
+|  --------------   --------------                    |
+ ----------------------------------------------------
+            |
+ ----------------------------------------------------
+|   Docker Registry (Docker Hub / private registry)   |
+ ----------------------------------------------------
+</div>
+<ul>
+<li><b>Docker Image:</b> A read-only, layered template with the application, libraries and OS packages needed to run it.</li>
+<li><b>Docker Container:</b> A running, isolated instance created from an image — has its own filesystem, process space and network interface, but shares the host kernel.</li>
+<li><b>Docker Engine:</b> The background daemon/service that builds images, creates/runs/stops containers and manages their lifecycle; the Docker CLI client talks to it via REST API.</li>
+<li><b>Dockerfile:</b> A plain-text script of instructions (FROM, COPY, RUN, CMD, etc.) that Docker Engine reads to automatically build an image.</li>
+<li><b>Docker Registry:</b> A storage/distribution service for images (e.g., Docker Hub, Amazon ECR) — images are "pushed" to and "pulled" from a registry.</li>
+</ul>
+<p><b>Conclusion:</b> This architecture lets a developer write one Dockerfile, build an image once, and run identical containers consistently across development, testing and production.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">4</span>Explain Kubernetes architecture in detail: control plane, worker nodes, Pods, Services.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<div class="diagram">
+ ------------------- Control Plane -------------------
+| API Server | Scheduler | Controller Manager | etcd  |
+ ------------------------------------------------------
+                 |                  |
+ ------------------------    ------------------------
+|   Worker Node 1         |  |   Worker Node 2         |
+| kubelet | kube-proxy    |  | kubelet | kube-proxy     |
+|  Pod(s) -> Container(s) |  |  Pod(s) -> Container(s)  |
+ ------------------------    ------------------------
+</div>
+<ul>
+<li><b>Control Plane:</b> The "brain" of the cluster. <i>API Server</i> — front-end for all commands; <i>Scheduler</i> — decides which node runs a new Pod; <i>Controller Manager</i> — ensures the actual cluster state matches the desired state; <i>etcd</i> — key-value store holding all cluster configuration/state.</li>
+<li><b>Worker Nodes:</b> Machines that actually run application workloads. <i>kubelet</i> — agent that manages Pods on the node; <i>kube-proxy</i> — manages networking rules for Pods.</li>
+<li><b>Pods:</b> The smallest deployable unit in Kubernetes — one or more tightly-coupled containers sharing storage/network, scheduled together on a node.</li>
+<li><b>Services:</b> A stable network endpoint (fixed IP/DNS name) that load-balances traffic to a set of Pods, even as individual Pods are created/destroyed/rescheduled.</li>
+</ul>
+<p><b>Conclusion:</b> The control plane continuously monitors and reconciles the cluster so the actual state (pods running) always matches the desired state defined by the user — this is the core of Kubernetes automation.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">5</span>Analyze the differences between Docker and Kubernetes; explain how they work together.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>Docker</th><th>Kubernetes</th></tr>
+<tr><td>Purpose</td><td>Builds and runs individual containers on one machine</td><td>Orchestrates many containers across a cluster of machines</td></tr>
+<tr><td>Scope</td><td>Single-host container engine</td><td>Multi-node cluster management</td></tr>
+<tr><td>Scaling</td><td>Manual (run more containers yourself)</td><td>Automatic (based on policies/load)</td></tr>
+<tr><td>Self-healing</td><td>No built-in auto-restart across hosts</td><td>Automatically restarts/reschedules failed containers</td></tr>
+<tr><td>Networking/Load balancing</td><td>Basic, single-host</td><td>Built-in Services/Ingress for cluster-wide load balancing</td></tr>
+</table>
+<p><b>How they work together:</b> Docker is typically used to <b>build the container images</b> and provide the container runtime, while Kubernetes <b>takes those images and orchestrates</b> how many copies (Pods) run, on which nodes, how they're networked and load-balanced, and how they recover from failures. In short: Docker packages the application; Kubernetes runs and manages it at scale.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">6</span>Explain Object, Block and File Storage in detail; compare architecture, characteristics, advantages and use cases.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>Object Storage</th><th>Block Storage</th><th>File Storage</th></tr>
+<tr><td>Architecture</td><td>Flat namespace; data stored as objects with metadata + unique ID, accessed via REST/HTTP API</td><td>Data split into fixed-size blocks, each with its own address, attached like a raw disk</td><td>Data organized in a hierarchical folder/file structure, accessed via file-sharing protocols (NFS/SMB)</td></tr>
+<tr><td>Characteristics</td><td>Virtually unlimited scale, rich metadata, eventual/strong consistency options</td><td>Low latency, high I/O performance, needs OS/filesystem on top</td><td>Supports simultaneous multi-user access, familiar folder hierarchy</td></tr>
+<tr><td>Advantages</td><td>Massive scalability, cost-effective for unstructured data, durable (multi-copy)</td><td>Very fast, ideal for transactional workloads</td><td>Easy to use/share, good for collaborative environments</td></tr>
+<tr><td>Use cases</td><td>Backups, media files, static website content, big-data</td><td>Databases, boot volumes, high-performance applications</td><td>Shared drives, content management, home directories</td></tr>
+<tr><td>Example</td><td>Amazon S3</td><td>Amazon EBS</td><td>Amazon EFS</td></tr>
+</table>
+<p><b>Conclusion:</b> The choice depends on data type and access pattern — block for performance-critical structured data, file for shared hierarchical access, object for massive-scale unstructured data.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">7</span>Explain relational and NoSQL database services; compare data models, scalability, consistency, applications.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Relational databases (SQL):</b> Store data in structured tables with predefined schema and relationships (via keys); use SQL for querying; guarantee <b>ACID</b> (Atomicity, Consistency, Isolation, Durability) properties, ensuring strong transactional reliability. <i>Examples:</i> MySQL, PostgreSQL, Oracle, Amazon RDS.</p>
+<p><b>NoSQL databases:</b> Store data in flexible, schema-less formats; designed for horizontal scalability across many servers; often follow <b>BASE</b> (Basically Available, Soft state, Eventual consistency) model. <i>Examples:</i> MongoDB (document), Cassandra (column), Redis (key-value), Neo4j (graph).</p>
+<table>
+<tr><th>Basis</th><th>Relational</th><th>NoSQL</th></tr>
+<tr><td>Data model</td><td>Fixed schema, tables, rows/columns</td><td>Flexible schema — key-value, document, column-family, graph</td></tr>
+<tr><td>Scalability</td><td>Vertical (bigger server)</td><td>Horizontal (add more servers)</td></tr>
+<tr><td>Consistency</td><td>Strong (ACID)</td><td>Often eventual (tunable in many systems)</td></tr>
+<tr><td>Best for</td><td>Structured data with complex relationships (banking, ERP)</td><td>Large-scale, fast-changing or unstructured data (social media, IoT, real-time apps)</td></tr>
+</table>
+<p><b>Conclusion:</b> Relational databases suit applications requiring strict consistency and relationships; NoSQL suits applications needing massive scale, flexibility and speed.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">8</span>Discuss different types of NoSQL databases: key-value, document, column-family, graph with examples.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<ul>
+<li><b>Key-Value databases:</b> Simplest model — data stored as a key paired with a value (like a giant dictionary); extremely fast lookups. <i>Example:</i> Redis, Amazon DynamoDB (partially). <i>Use case:</i> caching, session storage.</li>
+<li><b>Document databases:</b> Data stored as flexible documents (usually JSON/BSON) that can have nested structures and varying fields per record. <i>Example:</i> MongoDB, Couchbase. <i>Use case:</i> content management, catalogs, user profiles.</li>
+<li><b>Column-family databases:</b> Data stored in columns grouped into column families rather than rows, optimized for queries over large datasets with many similar records. <i>Example:</i> Apache Cassandra, HBase. <i>Use case:</i> time-series data, large-scale analytics, IoT.</li>
+<li><b>Graph databases:</b> Data stored as nodes (entities) and edges (relationships), optimized for traversing complex relationships. <i>Example:</i> Neo4j, Amazon Neptune. <i>Use case:</i> social networks, recommendation engines, fraud detection.</li>
+</ul>
+<p><b>Conclusion:</b> Each NoSQL type is optimized for a specific access pattern — choosing the right type depends on how the data is structured and queried, not just its size.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">9</span>Explain the application deployment process in cloud computing: role of containers, orchestration, scalability, continuous deployment.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Deployment process:</b></p>
+<ol>
+<li><b>Build:</b> Developer writes code and packages it (e.g., into a Docker image via a Dockerfile).</li>
+<li><b>Test:</b> Automated tests run against the built image/container in a CI pipeline.</li>
+<li><b>Push:</b> The image is pushed to a container registry.</li>
+<li><b>Deploy:</b> An orchestrator (e.g., Kubernetes) pulls the image and schedules it as Pods/containers across the cluster.</li>
+<li><b>Scale & monitor:</b> The orchestrator automatically scales Pods up/down based on load and restarts failed ones.</li>
+<li><b>Continuous deployment (CD):</b> New code changes are automatically built, tested and redeployed with minimal manual intervention, often using rolling updates to avoid downtime.</li>
+</ol>
+<p><b>Role of containers:</b> Ensure the application runs identically everywhere (dev, test, prod), eliminating "it works on my machine" problems.</p>
+<p><b>Role of orchestration (Kubernetes):</b> Automates scheduling, scaling, networking, self-healing and updates across many servers.</p>
+<p><b>Role of scalability:</b> Orchestrators auto-scale the number of running containers based on real-time CPU/traffic metrics.</p>
+<p><b>Role of continuous deployment:</b> CI/CD pipelines automatically build, test and release new versions frequently and safely.</p>
+<p><b>Conclusion:</b> Modern cloud deployment combines containers (portability), orchestration (automation) and CI/CD (speed) to deliver reliable applications that can be updated and scaled rapidly with minimal downtime.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">10</span>Evaluate the suitability of VMs, containers, Docker and Kubernetes for deploying modern cloud applications.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<table>
+<tr><th>Technology</th><th>Best suited when...</th><th>Less suitable when...</th></tr>
+<tr><td>Virtual Machines</td><td>Strong isolation needed, running different OS types, legacy applications</td><td>Fast scaling and lightweight resource use are priorities</td></tr>
+<tr><td>Containers</td><td>Microservices, fast scaling, consistent dev-to-prod environments</td><td>Extremely strict security isolation between tenants is required (shared kernel risk)</td></tr>
+<tr><td>Docker</td><td>Packaging and running applications consistently on a single host or small setup</td><td>Managing hundreds of containers across many servers (needs an orchestrator)</td></tr>
+<tr><td>Kubernetes</td><td>Large-scale, highly available, auto-scaling production deployments across clusters</td><td>Very small/simple applications, where its complexity/overhead isn't justified</td></tr>
+</table>
+<p><b>Justification with examples:</b> A banking core system needing strict OS-level isolation may still use VMs; a startup's web app with unpredictable traffic (like Scenario 1 in this module) benefits from Docker containers for fast, cheap scaling, and Kubernetes once it needs to manage many container instances reliably with auto-scaling and self-healing.</p>
+<p><b>Conclusion:</b> There is no single "best" technology — modern cloud architectures often combine them: VMs as the underlying infrastructure, containers for packaging applications, and Kubernetes to orchestrate those containers at scale.</p>
+</div>
+</div>
+
+<h3 class="section">🧩 Scenario-Based Answers</h3>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S1</span>Online shopping app — 100 users growing to 50,000, needs low cost, fast deployment, easy scalability.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Recommended compute service:</b> <span class="key">Containers</span> (rather than full VMs), since they start faster, use fewer resources, and scale more easily and cheaply with growing user load.</p>
+<p><b>2. Role of Docker:</b> Docker packages the application with all its dependencies into a portable image, so developers can build once and deploy identical containers across development, testing and production without environment issues.</p>
+<p><b>3. Role of Kubernetes as users grow:</b> Kubernetes automatically scales the number of running containers up as traffic grows to 50,000 users, load-balances requests across them, restarts any failed containers, and scales back down when demand drops — keeping costs proportional to actual usage.</p>
+<p><b>4. Justification:</b> Containers + Kubernetes give lower infrastructure cost (efficient resource sharing), fast deployment (seconds to start), and elastic, automatic scalability — exactly matching the company's stated requirements, better than fixed, heavier VMs.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S2</span>Hospital migrating to cloud — patient documents, database files, medical images, shared staff files.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Suitable storage per data type:</b></p>
+<ul>
+<li>Patient documents/medical images (X-rays, MRIs) → <b>Object Storage</b> (large unstructured files, needs massive scalable capacity).</li>
+<li>Database files (patient information) → <b>Block Storage</b> (needs high-performance, low-latency disk access for the database engine).</li>
+<li>Shared files for doctors/staff → <b>File Storage</b> (needs simultaneous multi-user folder access).</li>
+</ul>
+<p><b>2. Differences:</b> Object storage manages whole objects with metadata via APIs and scales almost infinitely; block storage exposes raw, fast disk blocks for a single system/database; file storage provides a shared folder hierarchy accessible by multiple users at once.</p>
+<p><b>3. Justification:</b> This matches each data type to the storage that best supports its access pattern — images/documents need scale and durability (object), the database needs speed (block), and shared staff access needs a familiar folder structure (file).</p>
+<p><b>4. Security measures:</b> Encryption of data at rest and in transit, strict role-based access control, audit logging of all access (important for healthcare compliance), and regular backups.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S3</span>Online shopping company — customer details, products/inventory, orders/payments, reviews/recommendations, growing data volume.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Data classification:</b> <i>Relational (SQL):</i> customer login/account details, order and payment transactions (need strict consistency/ACID for financial correctness). <i>NoSQL:</i> product catalog/inventory (flexible, fast-changing attributes) and customer reviews/recommendations (large volume, unstructured/semi-structured, scales well with NoSQL).</p>
+<p><b>2. Differentiation:</b> Relational databases use fixed schemas and guarantee strong (ACID) consistency, suited to transactional data; NoSQL databases use flexible schemas and scale horizontally, suited to large or fast-changing, less strictly structured data.</p>
+<p><b>3. Recommended types:</b> Use a <b>relational database</b> (e.g., MySQL/PostgreSQL/Amazon RDS) for accounts, orders and payments; use a <b>document or column-family NoSQL database</b> (e.g., MongoDB/Cassandra) for product catalog and reviews/recommendations.</p>
+<p><b>4. Justification:</b> Payment and order data require strong consistency and transactional guarantees that relational databases provide, while product catalogs and reviews grow rapidly and need the flexible schema and horizontal scalability of NoSQL to handle increasing data volume and high read/write performance.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S4</span>Python web app works on developer's machine, fails on production due to version/dependency differences.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Technology that solves this:</b> <span class="key">Docker containerization</span>.</p>
+<p><b>2. How Docker images/containers help:</b> A Docker image packages the application together with the exact Python version, libraries and dependencies it needs; running it as a container ensures the <b>exact same environment</b> is used in development, testing and production, eliminating "works on my machine" issues.</p>
+<p><b>3. Role of Dockerfile:</b> The Dockerfile is a script listing the base image, dependencies to install, code to copy, and the command to run the app — it lets the image be rebuilt identically and automatically every time, ensuring consistency.</p>
+<p><b>4. Role of Kubernetes:</b> Kubernetes can deploy and manage multiple replica containers (Pods) of the application, automatically restart failed instances, load-balance traffic across them, and scale the number of instances up or down as needed.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S5</span>Video streaming app on containers — slow response, container failures, management difficulty, uneven load, downtime during updates.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Major challenges:</b> Performance degradation under peak load, container crashes, difficulty managing many containers manually, poor load distribution, and downtime during application updates.</p>
+<p><b>2. How Kubernetes helps:</b> Kubernetes automatically detects failed containers and restarts/reschedules them (self-healing), and uses <b>Horizontal Pod Autoscaling</b> to add more container replicas automatically when traffic spikes (e.g., during a festival or sports event), then scales back down afterward.</p>
+<p><b>3. Role of load balancing:</b> A Kubernetes Service/load balancer distributes incoming user requests evenly across all healthy container replicas, preventing any single container from being overwhelmed and improving overall response time.</p>
+<p><b>4. Recommended deployment strategy:</b> Use <b>rolling updates</b> (Kubernetes gradually replaces old containers with new ones, a few at a time, keeping the app available throughout) combined with <b>auto-scaling and multi-replica deployment across nodes</b> — this ensures high availability, handles sudden traffic spikes, and allows zero-downtime updates.</p>
+</div>
+</div>
+
+</div>
+<footer>Module 3 complete — All modules covered. Good luck for your exam! 🎓</footer>
+</body>
+</html>

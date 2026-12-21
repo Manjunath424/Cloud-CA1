@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Module 2 — Data Centers & VM Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<h1>📗 Module 2</h1>
+<p>Classic Data Centers, VM Components, P2V, Backup, Replication, Migration</p>
+</header>
+<nav class="tabs">
+<a href="index.html">Home</a>
+<a href="module1.html">Module 1</a>
+<a href="module2.html" class="active">Module 2</a>
+<a href="module3.html">Module 3</a>
+</nav>
+<div class="wrap">
+
+<h3 class="section">⭐ 5-Mark Answers</h3>
+
+<div class="qbox">
+<div class="question"><span class="qnum">1</span>Define a classic data center and explain its major elements.</div>
+<div class="answer">
+<p><b>Definition:</b> A classic data center is a physical facility that houses an organization's IT infrastructure — servers, storage and networking equipment — used to store, process and manage data and run applications.</p>
+<p><b>Major elements:</b> <b>Compute</b> (physical servers running OS/applications), <b>Storage</b> (disks, SAN/NAS for data), <b>Network</b> (switches, routers, cabling connecting everything), and supporting facilities like power, cooling and physical security.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">2</span>Explain the role of compute resources in a classic data center.</div>
+<div class="answer">
+<p>Compute resources (physical servers, CPUs, RAM) are responsible for actually <b>running the operating systems, applications and processing data</b>. They execute business logic, host databases and applications, and determine how many users/workloads the data center can serve at once. More powerful/numerous compute resources mean higher processing capacity.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">3</span>Describe different types of storage systems in a data center.</div>
+<div class="answer"><ul>
+<li><b>DAS (Direct Attached Storage):</b> Storage directly connected to a single server (e.g., internal hard disk).</li>
+<li><b>NAS (Network Attached Storage):</b> File-level storage accessed over the network by multiple servers/users.</li>
+<li><b>SAN (Storage Area Network):</b> High-speed dedicated network giving block-level storage access, used for databases and high-performance applications.</li>
+</ul></div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">4</span>Explain the role of network infrastructure in a classic data center.</div>
+<div class="answer">
+<p>Network infrastructure (switches, routers, load balancers, firewalls, cabling) <b>connects servers, storage and external users</b>, enabling data to move between components and out to the internet. It ensures availability, security (via firewalls) and performance (via load balancing) of all data center services.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">5</span>Identify and explain the major responsibilities of data center management.</div>
+<div class="answer"><ul>
+<li><b>Resource monitoring:</b> Tracking CPU, memory, storage and network usage.</li>
+<li><b>Capacity planning:</b> Forecasting future resource needs and expanding before shortages occur.</li>
+<li><b>Security management:</b> Access control, firewalls, surveillance of the physical facility.</li>
+<li><b>Maintenance:</b> Hardware servicing, patching, software updates.</li>
+<li><b>Disaster recovery planning:</b> Backup and recovery procedures to ensure business continuity.</li>
+</ul></div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">6</span>List and explain the major components of a Virtual Machine.</div>
+<div class="answer"><ul>
+<li><b>Virtual CPU (vCPU):</b> Emulated processor allocated to the VM.</li>
+<li><b>Virtual Memory (vRAM):</b> Emulated RAM for the VM's operations.</li>
+<li><b>Virtual Storage (vDisk):</b> Virtual hard disk file stored on the host, acting as the VM's disk.</li>
+<li><b>Virtual Network Interface (vNIC):</b> Emulated network adapter connecting the VM to virtual/physical networks.</li>
+<li><b>Hypervisor:</b> The software layer that creates and manages all the above virtual components on physical hardware.</li>
+</ul></div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">7</span>What is Physical-to-Virtual (P2V) conversion? Explain its basic process.</div>
+<div class="answer">
+<p><b>Definition:</b> P2V is the process of converting a physical server (with its OS, applications and data) into a Virtual Machine that can run on a hypervisor.</p>
+<p><b>Basic process:</b> (1) Assess the physical machine's configuration; (2) Use P2V conversion software to copy the OS, applications and data into a virtual disk image; (3) Create a new VM using that image on the hypervisor; (4) Install/adjust virtual drivers; (5) Test the VM and decommission the old physical server.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">8</span>Explain the importance of VM backup and recovery.</div>
+<div class="answer">
+<p>VM backup creates a copy of a VM's data/state so it can be restored after accidental deletion, corruption, hardware failure or cyberattack (like ransomware). <b>Recovery</b> is the process of restoring that backup to bring services back online. Together they ensure <b>business continuity, minimize data loss, and reduce downtime</b> in a virtualized environment where many services depend on shared hardware.</p>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">9</span>Differentiate between VM replication and VM backup.</div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>VM Backup</th><th>VM Replication</th></tr>
+<tr><td>Purpose</td><td>Point-in-time copy for recovery of lost/corrupted data</td><td>Continuous/near-real-time copy maintained for instant failover</td></tr>
+<tr><td>Frequency</td><td>Scheduled (daily/weekly)</td><td>Continuous or very frequent (minutes/seconds)</td></tr>
+<tr><td>Recovery time</td><td>Slower — must be restored first</td><td>Very fast — replica can be powered on immediately</td></tr>
+<tr><td>Use case</td><td>Long-term data protection</td><td>Disaster recovery / high availability</td></tr>
+</table>
+</div>
+</div>
+
+<div class="qbox">
+<div class="question"><span class="qnum">10</span>Differentiate between live migration and cold migration of VMs.</div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>Live Migration</th><th>Cold Migration</th></tr>
+<tr><td>VM state</td><td>VM remains powered ON and running</td><td>VM is powered OFF before moving</td></tr>
+<tr><td>Downtime</td><td>Little to no downtime</td><td>Noticeable downtime during the move</td></tr>
+<tr><td>Use case</td><td>Production servers needing continuous availability</td><td>Non-critical VMs, maintenance windows</td></tr>
+<tr><td>Complexity</td><td>More complex (needs shared storage/fast network)</td><td>Simpler</td></tr>
+</table>
+</div>
+</div>
+
+<h3 class="section">⭐⭐ 10-Mark Answers</h3>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">1</span>Explain the architecture of a classic data center with a diagram. Discuss compute, storage and network functions.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<div class="diagram">
+          -------------------------------------
+         |         Users / Internet            |
+          -------------------------------------
+                         |
+          -------------------------------------
+         |   Network Layer (routers, switches,  |
+         |   firewalls, load balancers)         |
+          -------------------------------------
+                         |
+   --------------------------------------------------
+  |   Compute Layer        |     Storage Layer        |
+  |  (Physical servers,    |   (DAS / NAS / SAN,       |
+  |   CPU, RAM running     |    databases, backups)    |
+  |   OS & applications)   |                           |
+   --------------------------------------------------
+                         |
+          -------------------------------------
+         |   Facility layer: power, cooling,     |
+         |   physical security                   |
+          -------------------------------------
+</div>
+<p><b>Compute:</b> physical servers that run the OS, hypervisors and applications — the "brains" of the data center that process all requests.</p>
+<p><b>Storage:</b> stores all organizational data persistently (databases, files, backups) using DAS, NAS or SAN technologies, chosen for performance/cost needs.</p>
+<p><b>Network:</b> connects compute and storage internally and to the outside world, using switches/routers for data flow and firewalls/load balancers for security and traffic distribution.</p>
+<p><b>Conclusion:</b> These three layers work together, supported by power/cooling/security facilities, to deliver reliable IT services.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">2</span>Describe compute, storage and networking technologies used in a data center; compare their roles.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Compute technologies:</b> Rack servers, blade servers, and virtualized servers (via hypervisors) — provide processing power for applications and can be scaled by adding more physical or virtual servers.</p>
+<p><b>Storage technologies:</b> <i>DAS</i> — simple, directly attached, limited sharing; <i>NAS</i> — file-level sharing over a standard network, good for shared documents; <i>SAN</i> — block-level, high-speed dedicated storage network, ideal for databases and performance-critical applications.</p>
+<p><b>Networking technologies:</b> LAN switches for internal connectivity, routers for routing between networks, load balancers to distribute traffic across servers, firewalls/VPNs for security, and high-speed backbone links (fiber) between layers.</p>
+<table>
+<tr><th>Technology</th><th>Primary Role</th></tr>
+<tr><td>Compute</td><td>Executes applications and processes data — determines capacity/performance</td></tr>
+<tr><td>Storage</td><td>Persistently stores data, provides availability/durability</td></tr>
+<tr><td>Network</td><td>Connects everything, ensures communication speed, security, and access</td></tr>
+</table>
+<p><b>Conclusion:</b> All three must be balanced — a fast compute layer is useless if network/storage cannot keep up with its demands, so capacity planning considers all three together.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">3</span>Explain the major activities of data center management: monitoring, capacity planning, security and maintenance.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<ul>
+<li><b>Resource monitoring:</b> Continuously tracking CPU, memory, storage, network usage and application health using monitoring tools/dashboards, to detect issues early and maintain SLAs.</li>
+<li><b>Capacity planning:</b> Forecasting future growth in users/data and proactively adding compute/storage/network capacity before bottlenecks occur — avoids both under- and over-provisioning.</li>
+<li><b>Security management:</b> Includes physical security (access control, CCTV, biometric locks) and logical security (firewalls, intrusion detection, encryption, patch management) to protect against unauthorized access and cyber threats.</li>
+<li><b>Maintenance:</b> Routine hardware servicing, firmware/software updates, replacing failing components, and scheduled downtime windows to keep systems reliable.</li>
+<li><b>Backup & disaster recovery:</b> Regular backups and tested recovery plans to ensure business continuity after failures.</li>
+</ul>
+<p><b>Conclusion:</b> Good data center management is proactive rather than reactive — continuous monitoring and planning prevent most major outages before they occur.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">4</span>Explain the components of a VM in detail: vCPU, vMemory, vStorage, vNIC and hypervisor.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<ul>
+<li><b>Virtual CPU (vCPU):</b> A logical representation of a physical CPU core assigned to the VM; the hypervisor schedules actual CPU time-slices from physical cores to each vCPU.</li>
+<li><b>Virtual Memory (vRAM):</b> A portion of physical RAM allocated to the VM, isolated from other VMs' memory by the hypervisor.</li>
+<li><b>Virtual Storage (vDisk):</b> A file (e.g., .vmdk, .vhd) on the host's physical storage that the VM treats as its own hard disk.</li>
+<li><b>Virtual Network Interface (vNIC):</b> A software-emulated network card that connects the VM to a virtual switch, which in turn connects to the physical network.</li>
+<li><b>Hypervisor:</b> The core software (Type 1 bare-metal or Type 2 hosted) that creates, allocates and manages all the above virtual components, enforces isolation between VMs, and translates virtual resource requests into physical hardware operations.</li>
+</ul>
+<p><b>Conclusion:</b> Together these components let a VM behave exactly like an independent physical computer, while the hypervisor ensures fair sharing and isolation on the underlying hardware.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">5</span>Describe the complete process of P2V conversion: steps, requirements and challenges.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Steps:</b></p>
+<ol>
+<li><b>Assessment:</b> Analyze the physical server's hardware, OS, applications and dependencies.</li>
+<li><b>Preparation:</b> Install P2V conversion software/agent on the source server (or use agentless conversion via boot CD/network).</li>
+<li><b>Imaging:</b> The tool takes a snapshot/clone of the disk(s), OS and data, creating a virtual disk image.</li>
+<li><b>VM creation:</b> A new VM is created on the hypervisor using this image, with appropriate vCPU/vRAM/vNIC allocated.</li>
+<li><b>Driver adjustment:</b> Physical hardware drivers are replaced with virtual drivers so the OS boots correctly in the virtual environment.</li>
+<li><b>Testing:</b> The new VM is powered on and tested for correct functioning of OS, applications and network connectivity.</li>
+<li><b>Cutover & decommission:</b> Traffic is switched to the VM, and the old physical server is retired/repurposed.</li>
+</ol>
+<p><b>Requirements:</b> Sufficient storage for the new VM, a compatible hypervisor, network connectivity for imaging, and a maintenance window for cutover.</p>
+<p><b>Challenges:</b> Driver incompatibility, downtime during cutover, large data transfer times for big disks, application licensing tied to physical hardware, and ensuring no data is lost/corrupted during conversion.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">6</span>Explain VM backup methods and recovery procedures; discuss RPO and RTO.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Backup methods:</b></p>
+<ul>
+<li><b>Full backup:</b> Complete copy of the VM every time — simple but storage/time intensive.</li>
+<li><b>Incremental backup:</b> Only changes since the last backup are saved — fast and storage-efficient, but recovery needs the full chain of backups.</li>
+<li><b>Differential backup:</b> Captures changes since the last full backup — faster recovery than incremental, more storage than incremental.</li>
+<li><b>Snapshot-based backup:</b> Hypervisor-level point-in-time snapshot of the VM's disk/memory state.</li>
+</ul>
+<p><b>Recovery procedure:</b> Identify the needed backup/snapshot → restore the VM's disk and configuration → power on the VM → verify application/data integrity → redirect users/traffic to the restored VM.</p>
+<p><b>RPO (Recovery Point Objective):</b> The maximum acceptable amount of data loss, measured in time (e.g., "last 1 hour of data may be lost") — determines how frequently backups must be taken.</p>
+<p><b>RTO (Recovery Time Objective):</b> The maximum acceptable time to restore service after a failure — determines what backup/recovery method and infrastructure are needed.</p>
+<p><b>Importance of scheduling:</b> Backup frequency must be set to meet the organization's RPO, and the recovery method/infrastructure must be capable of meeting the RTO; both are central to an organization's disaster-recovery and business-continuity planning.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">7</span>Explain VM replication: working process, types and importance in disaster recovery.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>Definition:</b> VM replication continuously (or near-continuously) copies a running VM's data to a secondary location (another host/data center) so a ready-to-use replica always exists.</p>
+<p><b>Working process:</b> An initial full copy of the VM is sent to the target site; thereafter, only changed data blocks are sent at set intervals (replication interval), keeping the replica nearly in sync with the source.</p>
+<p><b>Types:</b></p>
+<ul>
+<li><b>Synchronous replication:</b> Data is written to source and replica simultaneously — zero/near-zero data loss, but needs very fast, low-latency links; suited for short distances.</li>
+<li><b>Asynchronous replication:</b> Data is written to source first, then sent to replica after a short delay — tolerates longer distances/higher latency but may lose a small amount of recent data if a failure occurs.</li>
+</ul>
+<p><b>Importance in disaster recovery:</b> If the primary site fails (hardware fault, disaster, outage), the replica VM at the secondary site can be powered on quickly, drastically reducing downtime (low RTO) and data loss (low RPO) compared to restoring from backup — forming the backbone of business continuity planning.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">8</span>Explain VM migration technologies; differentiate live, cold and storage migration.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>Live Migration</th><th>Cold Migration</th><th>Storage Migration</th></tr>
+<tr><td>What moves</td><td>Running VM (CPU/memory state) to another host</td><td>Powered-off VM to another host</td><td>VM's virtual disk files to different storage, while VM may stay running</td></tr>
+<tr><td>Downtime</td><td>Little/none</td><td>Yes, during move</td><td>Little/none (if storage vMotion-style online migration)</td></tr>
+<tr><td>Requirement</td><td>Shared storage or fast network, compatible CPUs</td><td>Minimal special requirements</td><td>Target storage with enough capacity, network bandwidth</td></tr>
+<tr><td>Typical use</td><td>Load balancing, host maintenance on production VMs</td><td>Moving non-critical VMs, major hardware changes</td><td>Storage upgrade/rebalancing without downtime</td></tr>
+</table>
+<p><b>Conclusion:</b> Live migration moves compute, storage migration moves data, and cold migration is the simplest but causes downtime — the choice depends on the criticality of the VM and available infrastructure.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">9</span>Compare VM backup, replication and migration based on purpose, mechanism, benefits and use cases.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<table>
+<tr><th>Basis</th><th>VM Backup</th><th>VM Replication</th><th>VM Migration</th></tr>
+<tr><td>Purpose</td><td>Protect against data loss</td><td>Enable fast failover/disaster recovery</td><td>Move a VM to a different host/storage</td></tr>
+<tr><td>Mechanism</td><td>Periodic full/incremental copy stored separately</td><td>Continuous/near-continuous sync to a standby VM</td><td>One-time transfer of a running or powered-off VM</td></tr>
+<tr><td>Benefit</td><td>Long-term data protection, ransomware/accidental-deletion recovery</td><td>Very fast recovery with minimal downtime after disaster</td><td>Load balancing, maintenance without downtime, hardware upgrades</td></tr>
+<tr><td>Use case</td><td>Routine data protection</td><td>Business continuity across sites</td><td>Day-to-day operational flexibility</td></tr>
+</table>
+<p><b>Conclusion:</b> Backup answers "how do we recover lost data?", replication answers "how do we keep running after a disaster?", and migration answers "how do we move workloads without disruption?" — a mature data center uses all three together.</p>
+</div>
+</div>
+
+<div class="qbox ten">
+<div class="question"><span class="qnum">10</span>Evaluate the importance of VM migration and replication for business continuity and minimizing downtime.<span class="tag ten">10 marks</span></div>
+<div class="answer">
+<p><b>VM migration</b> allows workloads to be moved off a host before planned maintenance or hardware failure, meaning <b>planned downtime becomes invisible</b> to users (live migration) — critical for 24/7 services like e-commerce or banking.</p>
+<p><b>VM replication</b> ensures a constantly up-to-date standby copy exists at another site, so if the primary site suffers an <b>unplanned disaster</b> (fire, flood, major hardware failure), operations can fail over to the replica within minutes, keeping RTO and RPO low.</p>
+<p><b>Combined impact:</b> Migration handles day-to-day operational flexibility and planned events, while replication handles worst-case disaster scenarios; together they let an organization promise high availability (e.g., 99.99% uptime) to its customers.</p>
+<p><b>Conclusion:</b> Business continuity today is not possible without both: migration minimizes planned downtime, and replication minimizes unplanned downtime — forming a complete continuity strategy.</p>
+</div>
+</div>
+
+<h3 class="section">🧩 Scenario-Based Answers</h3>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S1</span>Software company planning its own data center — high-performance servers, reliable storage, secure network, continuous availability.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Three major elements:</b> Compute, Storage, Network.</p>
+<p><b>2. Roles:</b> Compute servers run applications/databases; storage holds all business/application data reliably; network connects everything securely and routes traffic to/from users.</p>
+<p><b>3. Suggested solutions:</b> Use a <b>SAN</b> for high-performance database storage and <b>NAS</b> for shared files; use redundant switches/routers, firewalls and load balancers for secure, resilient networking.</p>
+<p><b>4. Key management activities for continuous availability:</b> (i) 24/7 resource monitoring to detect failures early, (ii) regular backup and a tested disaster-recovery/failover plan.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S2</span>College consolidating 20 physical servers into fewer hosts using virtualization.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Technology:</b> <span class="key">P2V (Physical-to-Virtual) conversion</span>.</p>
+<p><b>2. Steps:</b> Assess each physical server → image its OS/apps/data using P2V tool → create a VM on the target hypervisor from that image → install virtual drivers → test → decommission the old physical server.</p>
+<p><b>3. Important VM components after conversion:</b> vCPU, vRAM, vDisk (holding migrated data), vNIC, managed by the host's hypervisor.</p>
+<p><b>4. Precautions:</b> Verify driver compatibility before boot, check application licensing is valid in the virtual environment, test performance/functionality thoroughly, and keep the original physical server available until the VM is confirmed stable.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S3</span>Bank — critical VM becomes unavailable after hardware failure, needs fast, safe recovery.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Importance of VM backup:</b> Without a backup, a hardware failure could mean permanent loss of customer transaction/financial data — backup guarantees a restorable copy exists.</p>
+<p><b>2. Recommended method:</b> A combination of <b>frequent snapshot/incremental backups</b> (for fast, low-storage recovery points) alongside periodic full backups, since financial data changes constantly and needs a low RPO.</p>
+<p><b>3. Recovery steps:</b> Identify the latest valid backup → restore the VM's disk/configuration on a healthy host → power on and verify database integrity → reconnect it to the network/applications → resume services.</p>
+<p><b>4. RPO and RTO:</b> RPO tells the bank the maximum data loss it can tolerate (guiding how often to back up), and RTO tells it the maximum downtime it can tolerate (guiding what recovery infrastructure/method to use) — together they shape the whole backup and recovery strategy.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S4</span>E-commerce company wants a secondary data center for continuous availability using VM replication.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. How replication helps:</b> It keeps an up-to-date copy of all critical VMs at the secondary site, so if Bangalore's primary data center fails, services can fail over to the secondary site with minimal downtime and data loss.</p>
+<p><b>2. Process:</b> An initial full copy of each VM is transferred to the secondary site; subsequent changes are sent at set intervals (or continuously) to keep the replica in sync.</p>
+<p><b>3. Synchronous vs asynchronous:</b> Synchronous writes data to both sites at the same time (zero data loss but needs very low latency/short distance); asynchronous writes to the primary first and forwards to the secondary after a short delay (works over long distances but may lose a few seconds/minutes of recent data).</p>
+<p><b>4. Recommendation:</b> Since the secondary site is in another city (long distance, higher latency), <b>asynchronous replication</b> is more practical — justified because synchronous replication's strict low-latency requirement is hard to meet over long geographic distances, while asynchronous still gives a near-current replica with acceptable, small data loss.</p>
+</div>
+</div>
+
+<div class="qbox scenario">
+<div class="question"><span class="qnum">S5</span>Company upgrading data center hardware, must move running VMs to new servers without major downtime.<span class="tag scenario">scenario</span></div>
+<div class="answer">
+<p><b>1. Suitable technology:</b> <span class="key">Live Migration</span>.</p>
+<p><b>2. Working process:</b> The VM's memory state is copied to the new host while it keeps running on the old host; remaining changed memory pages are copied iteratively; finally, the VM's execution is switched over to the new host in a very brief pause, with the end-user experiencing no noticeable interruption.</p>
+<p><b>3. Live vs cold migration:</b> Live migration moves a running VM with little/no downtime; cold migration requires powering off the VM first, causing a service interruption during the move.</p>
+<p><b>4. Advantages/limitations here:</b> <i>Advantage:</i> business applications stay accessible to customers throughout the hardware upgrade. <i>Limitation:</i> requires shared/compatible storage and sufficient network bandwidth between old and new servers, and compatible CPU types on both hosts.</p>
+</div>
+</div>
+
+</div>
+<footer>Module 2 complete — see Module 3 for Compute Services, Containers, Storage & Databases</footer>
+</body>
+</html>
